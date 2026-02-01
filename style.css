@@ -176,7 +176,7 @@ p {
     }
 }
 
-/* 📱 Mobile Adjustment */
+
 @media (max-width: 480px) {
     .letter-window {
         aspect-ratio: auto;
@@ -186,5 +186,59 @@ p {
 
     .final-text {
         max-height: 30vh;
+    }
+}
+
+:root {
+    --vh: 100vh;
+}
+
+@supports (height: 100dvh) {
+    :root {
+        --vh: 100dvh;
+    }
+}
+
+body {
+    min-height: var(--vh);
+}
+
+@supports (height: 100dvh) {
+    body {
+        min-height: 100dvh;
+    }
+}
+
+
+
+
+@media (min-width: 360px) and (max-width: 420px) and (min-height: 780px) {
+
+    #letter-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .letter-window {
+        padding-top: 95px;
+        gap: 4px;
+        max-height: 92vh;
+    }
+
+    p {
+        font-size: 15px;
+        line-height: 1.25;
+        margin-bottom: 6px;
+    }
+    .cat {
+        width: 110px;
+        margin: 4px 0;
+    }
+    .btn {
+        width: 90px;
+    }
+    .final-text {
+        max-height: 36vh;
     }
 }
